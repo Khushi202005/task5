@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrewMaster - Premium Coffee Experience</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #2c1810, #4a2c18);
+            color: white;
+            padding: 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #d4a574;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #d4a574;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #d4a574;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            margin-left: 1rem;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #d4a574;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .mobile-menu span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23654321" width="1200" height="800"/><circle fill="%238B4513" cx="200" cy="200" r="150" opacity="0.3"/><circle fill="%23A0522D" cx="800" cy="400" r="200" opacity="0.2"/><circle fill="%23CD853F" cx="1000" cy="150" r="100" opacity="0.4"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 2rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #d4a574, #b8935a);
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 165, 116, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 165, 116, 0.4);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            color: #2c1810;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: #d4a574;
+            margin: 1rem auto;
+        }
+
+        /* Coffee Cards */
+        .coffee-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .coffee-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .coffee-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .coffee-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #d4a574, #b8935a);
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .coffee-card h3 {
+            font-size: 1.5rem;
+            color: #2c1810;
+            margin-bottom: 1rem;
+        }
+
+        .coffee-card p {
+            margin-bottom: 1rem;
+            color: #666;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            color: #d4a574;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .add-to-cart-btn {
+            background: linear-gradient(45deg, #d4a574, #b8935a);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .add-to-cart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(212, 165, 116, 0.3);
+        }
+
+        /* Cart Modal */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .cart-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .cart-header h2 {
+            color: #2c1810;
+            margin: 0;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .cart-item-info h4 {
+            margin: 0 0 0.5rem 0;
+            color: #2c1810;
+        }
+
+        .cart-item-info p {
+            margin: 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .quantity-btn {
+            background: #d4a574;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quantity {
+            font-weight: bold;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .remove-item {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 0.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .cart-total {
+            text-align: center;
+            margin: 2rem 0;
+            padding: 1rem;
+            background: #f8f6f0;
+            border-radius: 10px;
+        }
+
+        .cart-total h3 {
+            color: #2c1810;
+            font-size: 1.5rem;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: linear-gradient(45deg, #d4a574, #b8935a);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(212, 165, 116, 0.3);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+        }
+
+        .empty-cart-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background: #f8f6f0;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            aspect-ratio: 1;
+            display: flex;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: #000; /* fallback background */
+        }
+
+        .gallery-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(139,69,19,0.4), rgba(205,133,63,0.4));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-image::before {
+            opacity: 1;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 2rem 1rem 1rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h3 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.2rem;
+        }
+
+        .gallery-overlay p {
+            margin: 0;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+
+
+        .filter-btn {
+            background: white;
+            color: #2c1810;
+            border: 2px solid #d4a574;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #d4a574;
+            color: white;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 3000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+            margin: auto;
+            top: 50%;
+            transform: translateY(-50%);
+            text-align: center;
+        }
+
+        .lightbox-image {
+            width: 100%;
+            max-width: 800px;
+            height: 400px;
+            background: linear-gradient(45deg, #8B4513, #CD853F, #D2B48C);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            color: white;
+            margin: 0 auto;
+        }
+
+        .lightbox-caption {
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .lightbox-caption h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #d4a574;
+        }
+
+        .close-lightbox {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close-lightbox:hover {
+            color: #d4a574;
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(212, 165, 116, 0.8);
+            color: white;
+            border: none;
+            padding: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .lightbox-nav:hover {
+            background: #d4a574;
+        }
+
+        .prev {
+            left: 20px;
+        }
+
+        .next {
+            right: 20px;
+        }
+
+        /* About Section */
+        .about {
+            background: #f8f6f0;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(45deg, #8B4513, #CD853F);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #2c1810;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #d4a574;
+        }
+
+        .submit-btn {
+            background: linear-gradient(45deg, #d4a574, #b8935a);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(212, 165, 116, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #2c1810, #4a2c18);
+            color: white;
+            text-align: center;
+            padding: 3rem 5%;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #d4a574;
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: #d4a574;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            transform: scale(1.1);
+            background: #b8935a;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile Responsive */
+                @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #2c1810;
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-filters {
+                gap: 0.5rem;
+            }
+
+            .filter-btn {
+                padding: 0.4rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+
+            .lightbox-nav {
+                padding: 0.5rem;
+                font-size: 1.2rem;
+            }
+
+            .prev {
+                left: 10px;
+            }
+
+            .next {
+                right: 10px;
+            }
+
+            .close-lightbox {
+                top: 10px;
+                right: 15px;
+                font-size: 30px;
+            }
+
+            section {
+                padding: 3rem 5%;
+            }
+
+            nav {
+                padding: 1rem 5%;
+            }
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(45deg, #d4a574, #b8935a);
+            z-index: 1001;
+            transition: width 0.1s ease;
+        }
+
+        /* Loading animation */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #2c1810;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d4a574;
+            font-size: 2rem;
+            transition: opacity 0.5s ease;
+        }
+
+        .coffee-bean {
+            width: 20px;
+            height: 20px;
+            background: #d4a574;
+            border-radius: 50%;
+            margin: 0 5px;
+            animation: bounce 1.4s infinite ease-in-out;
+        }
+
+        .coffee-bean:nth-child(1) { animation-delay: -0.32s; }
+        .coffee-bean:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes bounce {
+            0%, 80%, 100% { 
+                transform: scale(0);
+            } 40% { 
+                transform: scale(1.0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading" id="loading">
+        <div>
+            <div class="coffee-bean"></div>
+            <div class="coffee-bean"></div>
+            <div class="coffee-bean"></div>
+        </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator" id="scrollIndicator"></div>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">BrewMaster</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" onclick="scrollToSection('home')">Home</a></li>
+                <li><a href="#menu" onclick="scrollToSection('menu')">Menu</a></li>
+                <li><a href="#gallery" onclick="scrollToSection('gallery')">Gallery</a></li>
+                <li><a href="#about" onclick="scrollToSection('about')">About</a></li>
+                <li><a href="#contact" onclick="scrollToSection('contact')">Contact</a></li>
+            </ul>
+            <div class="cart-icon" onclick="toggleCart()">
+                🛒
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+            <div class="mobile-menu" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Premium Coffee Experience</h1>
+            <p>Discover the world's finest coffee beans, expertly roasted to perfection</p>
+            <a href="#menu" class="cta-button" onclick="scrollToSection('menu')">Explore Our Menu</a>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu">
+        <h2 class="section-title fade-in">Our Coffee Menu</h2>
+        <div class="coffee-grid">
+            <div class="coffee-card fade-in">
+                <div class="coffee-icon">☕</div>
+                <h3>Classic Espresso</h3>
+                <p>Rich and bold espresso shot with a perfect crema layer</p>
+                <div class="price">Rs253.50</div>
+                <button class="add-to-cart-btn" onclick="addToCart('Classic Espresso', 253.50, '☕')">Add to Cart</button>
+            </div>
+            <div class="coffee-card fade-in">
+                <div class="coffee-icon">🥛</div>
+                <h3>Creamy Cappuccino</h3>
+                <p>Perfect balance of espresso, steamed milk, and foam</p>
+                <div class="price">Rs140.25</div>
+                <button class="add-to-cart-btn" onclick="addToCart('Creamy Cappuccino', 140.25, '🥛')">Add to Cart</button>
+            </div>
+            <div class="coffee-card fade-in">
+                <div class="coffee-icon">☕</div>
+                <h3>Smooth Latte</h3>
+                <p>Espresso with steamed milk and a touch of foam art</p>
+                <div class="price">Rs240.75</div>
+                <button class="add-to-cart-btn" onclick="addToCart('Smooth Latte',244.75, '☕')">Add to Cart</button>
+            </div>
+            <div class="coffee-card fade-in">
+                <div class="coffee-icon">☕</div>
+                <h3>Bold Americano</h3>
+                <p>Espresso shots with hot water for a clean, strong taste</p>
+                <div class="price">Rs330.25</div>
+                <button class="add-to-cart-btn" onclick="addToCart('Bold Americano', 330.25, '☕')">Add to Cart</button>
+            </div>
+            <div class="coffee-card fade-in">
+                <div class="coffee-icon">🍫</div>
+                <h3>Chocolate Mocha</h3>
+                <p>Espresso with chocolate syrup and steamed milk</p>
+                <div class="price">Rs145.00</div>
+                <button class="add-to-cart-btn" onclick="addToCart('Chocolate Mocha', 145.00, '🍫')">Add to Cart</button>
+            </div>
+            <div class="coffee-card fade-in">
+                <div class="coffee-icon">☕</div>
+                <h3>Caramel Macchiato</h3>
+                <p>Vanilla syrup, steamed milk, espresso, and caramel drizzle</p>
+                <div class="price">Rs225.25</div>
+                <button class="add-to-cart-btn" onclick="addToCart('Caramel Macchiato', 225.25, '☕')">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <h2 class="section-title fade-in">Coffee Gallery</h2>
+        
+        <div class="gallery-filters fade-in">
+            <button class="filter-btn active" onclick="filterGallery('all')">All</button>
+            <button class="filter-btn" onclick="filterGallery('coffee')">Coffee</button>
+            <button class="filter-btn" onclick="filterGallery('latte-art')">Latte Art</button>
+            <button class="filter-btn" onclick="filterGallery('beans')">Beans</button>
+            <button class="filter-btn" onclick="filterGallery('atmosphere')">Atmosphere</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+            <div class="gallery-item fade-in" data-category="coffee" onclick="openLightbox(0)">
+                <div class="gallery-image">
+                    <div class="product-img">
+                        <img src="images/coffee1.jpeg" alt="Perfect Espresso">
+                    </div>
+                </div>
+                <div class="gallery-overlay">
+                    <h3>Perfect Espresso</h3>
+                    <p>Rich crema and bold flavor</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item fade-in" data-category="latte-art" onclick="openLightbox(1)">
+                <div class="gallery-image">
+                    <img src="images/coffee2.jpeg" alt="Premium Coffee Beans">
+                    
+                </div>
+                <div class="gallery-overlay">
+                    <h3>Latte Art Heart</h3>
+                    <p>Crafted with love and skill</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item fade-in" data-category="beans" onclick="openLightbox(2)">
+                <div class="gallery-image">
+                    <div class="product-img">
+                        <img src="images/coffee3.jpeg" alt="Premium Coffee">
+                    </div>
+                </div>
+                <div class="gallery-overlay">
+                    <h3>Premium Coffee Beans</h3>
+                    <p>Sourced from the finest farms</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item fade-in" data-category="coffee" onclick="openLightbox(3)">
+                <div class="gallery-image">
+                    <div class="product-img">
+                        <img src="images/coffee4.jpeg" alt="Creamy Cappuccino">
+                    </div>
+                </div>
+                <div class="gallery-overlay">
+                    <h3>Creamy Cappuccino</h3>
+                    <p>Perfect foam consistency</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item fade-in" data-category="atmosphere" onclick="openLightbox(4)">
+                <div class="gallery-image">
+                    <div class="product-img">
+                        <img src="images/coffee5.jpeg" alt="Cozy Cafe Corner">
+                    </div>
+                </div>
+                <div class="gallery-overlay">
+                    <h3>Cozy Cafe Corner</h3>
+                    <p>Perfect spot to relax</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item fade-in" data-category="latte-art" onclick="openLightbox(5)">
+                <div class="gallery-image">
+                
+                    <img src="images/coffee6.jpeg" alt="Premium Coffee Beans">
+                </div>
+                <div class="gallery-overlay">
+                    <h3>Leaf Latte Art</h3>
+                    <p>Nature-inspired design</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item fade-in" data-category="coffee" onclick="openLightbox(6)">
+                <div class="gallery-image">
+                    <div class="product-img">
+                        <img src="images/coffee10.jpeg" alt="Chocolate Mocha">
+                    </div>
+                </div>
+                <div class="gallery-overlay">
+                    <h3>Chocolate Mocha</h3>
+                    <p>Rich and indulgent</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item fade-in" data-category="beans" onclick="openLightbox(7)">
+                <div class="gallery-image">
+                    <div class="product-img">
+                        <img src="images/coffee8.jpeg" alt="Fresh Roasted Beans">
+                    </div>
+                </div>
+                <div class="gallery-overlay">
+                    <h3>Fresh Roasted Beans</h3>
+                    <p>Roasted to perfection daily</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item fade-in" data-category="atmosphere" onclick="openLightbox(8)">
+                <div class="gallery-image">
+                    <div class="product-img">
+                        <img src="images/coffee9.jpg" alt="Fresh Roasted Beans">
+                    </div>
+                </div>
+                <div class="gallery-overlay">
+                    <h3>Warm Ambiance</h3>
+                    <p>Perfect lighting for any mood</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2 class="section-title fade-in">About BrewMaster</h2>
+        <div class="about-content">
+            <div class="about-text fade-in">
+                <h3>Our Story</h3>
+                <p>Founded in 2015, BrewMaster has been dedicated to bringing you the finest coffee experience. We source our beans from the best coffee farms around the world, ensuring every cup tells a story of passion and craftsmanship.</p>
+                <br>
+                <p>Our expert baristas are trained in the art of coffee making, from the perfect espresso extraction to creating beautiful latte art. We believe that great coffee brings people together and creates moments of joy in everyday life.</p>
+                <br>
+                <p>Visit us today and discover why coffee enthusiasts choose BrewMaster for their daily brew.</p>
+            </div>
+            <div class="about-image fade-in">
+                <img src="images/coffee11.jpeg" alt="Cup of Coffee" />
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title fade-in">Get In Touch</h2>
+        <form class="contact-form fade-in" onsubmit="handleFormSubmit(event)">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Send Message</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>BrewMaster</h3>
+                <p>Crafting perfect coffee experiences since 2015</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p>📍 123 Coffee Street, Bean City</p>
+                <p>📞 +91 33333 33333  BREW</p>
+                <p>✉️ Brewmaster@brewmaster.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#" onclick="openSocial('facebook')">f</a>
+                    <a href="#" onclick="openSocial('twitter')">t</a>
+                    <a href="#" onclick="openSocial('instagram')">i</a>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #444;">
+            <p>&copy; 2025 BrewMaster. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Your Cart</h2>
+                <button class="close-cart" onclick="toggleCart()">&times;</button>
+            </div>
+            <div id="cartItems">
+                <div class="empty-cart">
+                    <div class="empty-cart-icon">🛒</div>
+                    <p>Your cart is empty</p>
+                </div>
+            </div>
+            <div id="cartTotal" class="cart-total" style="display: none;">
+                <h3>Total: Rs<span id="totalAmount">0.00</span></h3>
+                <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox">
+        <span class="close-lightbox" onclick="closeLightbox()">&times;</span>
+        <button class="lightbox-nav prev" onclick="previousImage()">❮</button>
+        <button class="lightbox-nav next" onclick="nextImage()">❯</button>
+        <div class="lightbox-content">
+            <div class="lightbox-image" id="lightboxImage">☕</div>
+            <div class="lightbox-caption">
+                <h3 id="lightboxTitle">Image Title</h3>
+                <p id="lightboxDescription">Image description goes here</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Cart functionality
+        let cart = [];
+        let cartTotal = 0;
+
+        // Gallery data
+        const galleryData = [
+            { category: 'coffee',icon:'☕' ,title: 'Perfect Espresso', description: 'Rich crema and bold flavor in every shot. Our signature espresso blend delivers the perfect balance of intensity and smoothness.' },
+            { category: 'latte-art',icon:'🍫'  , title: 'Latte Art Heart', description: 'Crafted with love and skill by our expert baristas. Each cup is a work of art that tastes as good as it looks.' },
+            { category: 'beans',icon:'🫘'  , title: 'Premium Coffee Beans', description: 'Sourced from the finest farms around the world. These carefully selected beans ensure exceptional quality in every cup.' },
+            { category: 'coffee', icon:'🌱'  ,title: 'Creamy Cappuccino', description: 'Perfect foam consistency with velvety steamed milk. The ideal balance of espresso, steamed milk, and microfoam.' },
+            { category: 'atmosphere', icon:'☕' ,title: 'Cozy Cafe Corner', description: 'Perfect spot to relax and enjoy your favorite brew. Our carefully designed space creates the ideal coffee experience.' },
+            { category: 'latte-art', icon:'🍫'  , title: 'Leaf Latte Art', description: 'Nature-inspired design that showcases the artistry of our skilled baristas. Beauty in every sip.' },
+            { category: 'coffee',icon:'🌱' ,title: 'Chocolate Mocha', description: 'Rich and indulgent blend of premium coffee and chocolate. A decadent treat for chocolate lovers.' },
+            { category: 'beans', icon:'🫘' ,title: 'Fresh Roasted Beans', description: 'Roasted to perfection daily in small batches. Maximum freshness and flavor in every bean.' },
+            { category: 'atmosphere', icon:'☕'  , title: 'Warm Ambiance', description: 'Perfect lighting creates a warm, inviting atmosphere for work, relaxation, or catching up with friends.' }
+        ];
+
+        let currentLightboxIndex = 0;
+
+        // Loading screen
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                document.getElementById('loading').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loading').style.display = 'none';
+                }, 500);
+            }, 1500);
+        });
+
+        // Scroll indicator
+        window.addEventListener('scroll', function() {
+            const scrollTop = document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrollPercent = (scrollTop / scrollHeight) * 100;
+            document.getElementById('scrollIndicator').style.width = scrollPercent + '%';
+        });
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Smooth scroll to sections
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            const headerHeight = document.querySelector('header').offsetHeight;
+            const sectionTop = section.offsetTop - headerHeight;
+            
+            window.scrollTo({
+                top: sectionTop,
+                behavior: 'smooth'
+            });
+
+            // Close mobile menu if open
+            document.getElementById('navLinks').classList.remove('active');
+        }
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(element => {
+                observer.observe(element);
+            });
+        });
+
+        // Coffee card click handler
+        function showCoffeeDetails(coffeeName) {
+            const coffeeInfo = {
+                'Espresso': 'Our signature espresso blend features notes of dark chocolate and caramel, with a rich crema that melts perfectly on your tongue.',
+                'Cappuccino': 'Made with our finest espresso and perfectly steamed milk, creating a velvety texture with just the right amount of foam.',
+                'Latte': 'Smooth and creamy, our latte combines rich espresso with steamed milk, topped with beautiful latte art.',
+                'Americano': 'A classic coffee drink that highlights the pure flavor of our espresso beans, diluted with hot water.',
+                'Mocha': 'The perfect marriage of coffee and chocolate, topped with whipped cream and a dusting of cocoa powder.',
+                'Macchiato': 'Sweet vanilla syrup and steamed milk topped with our rich espresso and finished with golden caramel drizzle.'
+            };
+
+            alert(`${coffeeName}\n\n${coffeeInfo[coffeeName] || 'Delicious coffee made with love and expertise.'}`);
+        }
+
+        // Add to cart functionality
+        function addToCart(name, price, icon) {
+            const existingItem = cart.find(item => item.name === name);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    name: name,
+                    price: price,
+                    icon: icon,
+                    quantity: 1
+                });
+            }
+            
+            updateCartDisplay();
+            updateCartCount();
+            
+            // Show success message
+            showAddToCartMessage(name);
+        }
+
+        function showAddToCartMessage(itemName) {
+            // Create a temporary notification
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: linear-gradient(45deg, #d4a574, #b8935a);
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 10px;
+                z-index: 3000;
+                animation: slideIn 0.3s ease;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            `;
+            notification.textContent = `${itemName} added to cart!`;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 2000);
+        }
+
+        function updateCartCount() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+        }
+
+        function updateCartDisplay() {
+            const cartItemsContainer = document.getElementById('cartItems');
+            const cartTotalContainer = document.getElementById('cartTotal');
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="empty-cart">
+                        <div class="empty-cart-icon">🛒</div>
+                        <p>Your cart is empty</p>
+                    </div>
+                `;
+                cartTotalContainer.style.display = 'none';
+                return;
+            }
+
+            let cartHTML = '';
+            let cartTotal = 0;
+
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                cartTotal += itemTotal;
+                
+                cartHTML += `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <h4>${item.icon} ${item.name}</h4>
+                            <p>${item.price.toLocaleString('en-IN', { style: 'currency', currency: 'INR' })} each</p>
+                        </div>
+                        <div class="cart-item-controls">
+                            <button class="quantity-btn" onclick="updateQuantity(${index}, -1)">-</button>
+                            <span class="quantity">${item.quantity}</span>
+                            <button class="quantity-btn" onclick="updateQuantity(${index}, 1)">+</button>
+                            <button class="remove-item" onclick="removeFromCart(${index})">Remove</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            cartItemsContainer.innerHTML = cartHTML;
+            cartTotalContainer.style.display = 'block';
+            document.getElementById('totalAmount').textContent =
+                cartTotal.toLocaleString('en-IN', { style: 'currency', currency: 'INR' });
+        }
+
+
+            cartItemsContainer.innerHTML = cartHTML;
+            cartTotalContainer.style.display = 'block';
+            document.getElementById('totalAmount').textContent = cartTotal.toFixed(2);
+        
+
+        function updateQuantity(index, change) {
+            cart[index].quantity += change;
+            
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            
+            updateCartDisplay();
+            updateCartCount();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartDisplay();
+            updateCartCount();
+        }
+
+        function toggleCart() {
+            const cartModal = document.getElementById('cartModal');
+            cartModal.style.display = cartModal.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            
+            let orderSummary = 'Order Summary:\n\n';
+            cart.forEach(item => {
+                orderSummary += `${item.name} x${item.quantity} - ${(item.price * item.quantity).toFixed(2)}\n`;
+            });
+            orderSummary += `\nTotal: ${cartTotal.toFixed(2)}`;
+            orderSummary += '\n\nThank you for your order! We\'ll have your coffee ready soon.';
+            
+            alert(orderSummary);
+            
+            // Clear cart after checkout
+            cart = [];
+            updateCartDisplay();
+            updateCartCount();
+            toggleCart();
+        }
+
+        // Close cart when clicking outside
+        window.onclick = function(event) {
+            const cartModal = document.getElementById('cartModal');
+            const lightbox = document.getElementById('lightbox');
+            if (event.target === cartModal) {
+                cartModal.style.display = 'none';
+            }
+            if (event.target === lightbox) {
+                closeLightbox();
+            }
+        }
+
+        // Gallery functionality
+        function filterGallery(category) {
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            
+            // Update active button
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Filter items with animation
+            galleryItems.forEach((item, index) => {
+                setTimeout(() => {
+                    if (category === 'all' || item.dataset.category === category) {
+                        item.style.display = 'block';
+                        item.style.opacity = '0';
+                        item.style.transform = 'scale(0.8)';
+                        
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'scale(1)';
+                        }, 50);
+                    } else {
+                        item.style.opacity = '0';
+                        item.style.transform = 'scale(0.8)';
+                        setTimeout(() => {
+                            item.style.display = 'none';
+                        }, 300);
+                    }
+                }, index * 50);
+            });
+        }
+
+        function openLightbox(index) {
+            currentLightboxIndex = index;
+            const item = galleryData[index];
+            
+            document.getElementById('lightboxImage').textContent = item.icon;
+            document.getElementById('lightboxTitle').textContent = item.title;
+            document.getElementById('lightboxDescription').textContent = item.description;
+            document.getElementById('lightbox').style.display = 'block';
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+            document.body.style.overflow = 'auto'; // Restore scrolling
+        }
+
+        function previousImage() {
+            currentLightboxIndex = currentLightboxIndex > 0 ? currentLightboxIndex - 1 : galleryData.length - 1;
+            const item = galleryData[currentLightboxIndex];
+            
+            document.getElementById('lightboxImage').textContent = item.icon;
+            document.getElementById('lightboxTitle').textContent = item.title;
+            document.getElementById('lightboxDescription').textContent = item.description;
+        }
+
+        function nextImage() {
+            currentLightboxIndex = currentLightboxIndex < galleryData.length - 1 ? currentLightboxIndex + 1 : 0;
+            const item = galleryData[currentLightboxIndex];
+            
+            document.getElementById('lightboxImage').textContent = item.icon;
+            document.getElementById('lightboxTitle').textContent = item.title;
+            document.getElementById('lightboxDescription').textContent = item.description;
+        }
+
+        // Keyboard navigation for lightbox
+        document.addEventListener('keydown', function(event) {
+            const lightbox = document.getElementById('lightbox');
+            if (lightbox.style.display === 'block') {
+                switch(event.key) {
+                    case 'Escape':
+                        closeLightbox();
+                        break;
+                    case 'ArrowLeft':
+                        previousImage();
+                        break;
+                    case 'ArrowRight':
+                        nextImage();
+                        break;
+                }
+            }
+        });
+
+        // Form submission handler
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            // Simulate form submission
+            alert(`Thank you, ${name}! Your message has been received. We'll get back to you at ${email} soon.`);
+            
+            // Clear form
+            document.getElementById('name').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('message').value = '';
+        }
+
+        // Social media links
+        function openSocial(platform) {
+            const urls = {
+                'facebook': 'https://facebook.com/brewmaster',
+                'twitter': 'https://twitter.com/brewmaster',
+                'instagram': 'https://instagram.com/brewmaster'
+            };
+            
+            alert(`Opening ${platform.charAt(0).toUpperCase() + platform.slice(1)} page...`);
+            // In a real website, you would use: window.open(urls[platform], '_blank');
+        }
+
+        // Header background change on scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(44, 24, 16, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.background = 'linear-gradient(135deg, #2c1810, #4a2c18)';
+                header.style.backdropFilter = 'none';
+            }
+        });
+
+                    // Add some interactive hover effects
+        document.addEventListener('DOMContentLoaded', function() {
+            const coffeeCards = document.querySelectorAll('.coffee-card');
+            
+            coffeeCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    const addToCartBtn = this.querySelector('.add-to-cart-btn');
+                    if (addToCartBtn) {
+                        this.style.transform = 'translateY(-10px) scale(1.02)';
+                    }
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+
+            // Add CSS animations for notifications
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+
+        // Parallax effect for hero section
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            const heroContent = document.querySelector('.hero-content');
+            
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+                heroContent.style.transform = `translateY(${scrolled * -0.2}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
